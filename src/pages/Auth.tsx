@@ -213,7 +213,7 @@ const Auth: React.FC<AuthProps> = ({ showSkip = false, onSkip }) => {
             />
           </motion.div>
           <p className="text-xs font-body text-brand-black/60 uppercase tracking-widest font-medium">
-            Haute Couture &amp; Tradition
+            Maison de Stylistes &amp; Tradition
           </p>
         </div>
 

@@ -70,9 +70,35 @@ const Marquee: React.FC = () => {
       transition={{ duration: 0.8 }}
       className="py-16 flex flex-col items-center"
     >
-      <h2 className="font-heading font-bold text-xl mb-10 text-brand-black px-6 text-center uppercase tracking-widest opacity-80">
-        Ils nous font confiance
-      </h2>
+      <div className="flex flex-col items-center mb-10 px-6 text-center">
+        <div className="flex items-center justify-center gap-2.5">
+          <motion.span
+            animate={{ scale: [1, 1.25, 1], rotate: [0, 10, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+            className="text-lg"
+          >
+            ✨
+          </motion.span>
+          <h2 className="font-heading font-bold text-xl text-brand-black uppercase tracking-widest opacity-85">
+            Ils nous font confiance
+          </h2>
+          <motion.span
+            animate={{ y: [0, -4, 0], scale: [1, 1.15, 1] }}
+            transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
+            className="text-lg"
+          >
+            👑
+          </motion.span>
+        </div>
+        <motion.span
+          initial={{ opacity: 0, y: 4 }}
+          whileInView={{ opacity: 0.7, y: 0 }}
+          viewport={{ once: true }}
+          className="text-[10px] font-heading font-bold uppercase tracking-[0.25em] text-brand-black/60 mt-1.5 flex items-center gap-1.5"
+        >
+          <span>⚜️</span> Prestige &amp; Distinction <span>💎</span>
+        </motion.span>
+      </div>
       
       <div className="marquee-container w-full overflow-hidden">
         <div className="marquee-content flex gap-8 pr-8">

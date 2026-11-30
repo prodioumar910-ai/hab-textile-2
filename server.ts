@@ -446,7 +446,7 @@ async function startServer() {
       }
       imageHash = Math.abs(imageHash);
 
-      const systemInstruction = `Tu es le Directeur Artistique et Maître Tailleur Expert chez Habé, prestigieuse maison de haute-couture africaine (Boubous royaux, Kaftans, Sénateurs).
+      const systemInstruction = `Tu es le Directeur Artistique et Maître Styliste Expert chez Habé, prestigieuse maison de stylistes africains (Boubous royaux, Kaftans, Sénateurs).
 
 ## MISSION CRUCIALE : RECOMMANDATION DE 3 MODÈLES HABÉ DISTINCTS (1 ENSEMBLE ROYAL, 1 TENDANCE, 1 CLASSIQUE)
 Le client t'envoie sa photo. Tu observes fidèlement sa silhouette, sa carrure, sa posture et son harmonie corporelle réelle.
@@ -504,7 +504,7 @@ Rejette l'image UNIQUEMENT si aucun être humain n'est présent.
                   }
                 },
                 {
-                  text: `Analyse cette photo de client pour la maison de couture Habé Textile. Propose 3 nouveaux modèles différents adaptés à sa stature (${h} cm, ${gender}) : exactement 1 Ensemble Royal, 1 Tendance, et 1 Classique.`
+                  text: `Analyse cette photo de client pour la maison de stylistes Habé Textile. Propose 3 nouveaux modèles différents adaptés à sa stature (${h} cm, ${gender}) : exactement 1 Ensemble Royal, 1 Tendance, et 1 Classique.`
                 }
               ]
             }

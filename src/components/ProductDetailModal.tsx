@@ -389,7 +389,7 @@ _Merci de confirmer ma commande ainsi que les délais de confection. À bientôt
                       <p className="text-xs font-body font-normal text-stone-300 leading-relaxed">
                         {selectedProduct.description ? selectedProduct.description : (
                           <>
-                            Cette superbe pièce de haute couture signée par la maison <strong className="text-brand-orange-light font-bold">Habé</strong> est le symbole suprême de raffinement et d'authenticité. Conçue avec des finitions d'excellence à la main, elle assure une silhouette majestueuse et un confort haut de gamme pour toutes vos grandes occasions.
+                            Cette superbe pièce signée par la maison de stylistes <strong className="text-brand-orange-light font-bold">Habé</strong> est le symbole suprême de raffinement et d'authenticité. Conçue avec des finitions d'excellence à la main, elle assure une silhouette majestueuse et un confort haut de gamme pour toutes vos grandes occasions.
                           </>
                         )}
                       </p>

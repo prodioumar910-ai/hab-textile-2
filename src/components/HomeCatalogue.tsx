@@ -46,9 +46,21 @@ const HomeCatalogue: React.FC = () => {
         <div className="flex items-center justify-between mb-6 px-2">
           <motion.h2 
             variants={itemVariants}
-            className="font-heading font-black text-xl uppercase tracking-wider text-white"
+            className="font-heading font-black text-xl uppercase tracking-wider text-white flex items-center gap-2"
           >
-            Collection Homme
+            <motion.span
+              animate={{ y: [0, -3, 0] }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
+            >
+              👔
+            </motion.span>
+            <span>Collection Homme</span>
+            <motion.span
+              animate={{ scale: [1, 1.2, 1], rotate: [0, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
+            >
+              👑
+            </motion.span>
           </motion.h2>
           <motion.div 
             variants={itemVariants}
@@ -57,7 +69,7 @@ const HomeCatalogue: React.FC = () => {
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           {hommeProducts.map((p) => (
-            <motion.div key={p.id} variants={itemVariants}>
+            <motion.div key={p.id} variants={itemVariants} whileHover={{ y: -3 }}>
               <ProductCard product={p} isSharp={true} showDetails={false} />
             </motion.div>
           ))}
@@ -75,9 +87,21 @@ const HomeCatalogue: React.FC = () => {
         <div className="flex items-center justify-between mb-6 px-2">
           <motion.h2 
             variants={itemVariants}
-            className="font-heading font-black text-xl uppercase tracking-wider text-white"
+            className="font-heading font-black text-xl uppercase tracking-wider text-white flex items-center gap-2"
           >
-            Collection Enfant
+            <motion.span
+              animate={{ y: [0, -3, 0] }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
+            >
+              🧒
+            </motion.span>
+            <span>Collection Enfant</span>
+            <motion.span
+              animate={{ scale: [1, 1.2, 1], rotate: [0, -8, 0] }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
+            >
+              ✨
+            </motion.span>
           </motion.h2>
           <motion.div 
             variants={itemVariants}
@@ -86,7 +110,7 @@ const HomeCatalogue: React.FC = () => {
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           {enfantProducts.map((p) => (
-            <motion.div key={p.id} variants={itemVariants}>
+            <motion.div key={p.id} variants={itemVariants} whileHover={{ y: -3 }}>
               <ProductCard product={p} isSharp={true} showDetails={false} />
             </motion.div>
           ))}

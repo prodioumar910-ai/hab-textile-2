@@ -70,7 +70,7 @@ export default async function handler(req: any, res: any) {
         httpOptions: { headers: { "User-Agent": "aistudio-build" } },
       });
 
-      const systemInstruction = `Tu es le Directeur Artistique et Maître Tailleur Expert chez Habé, prestigieuse maison de haute-couture africaine (Boubous royaux, Kaftans, Sénateurs).
+      const systemInstruction = `Tu es le Directeur Artistique et Maître Styliste Expert chez Habé, prestigieuse maison de stylistes africains (Boubous royaux, Kaftans, Sénateurs).
 
 ## MISSION CRUCIALE : RECOMMANDATION DE MODÈLES HABÉ SANS DÉFAUT & MESURES
 Le client t'envoie sa photo. Tu dois observer fidèlement sa silhouette, sa carrure, sa posture et son harmonie corporelle réelle.

@@ -12,6 +12,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply font-body text-brand-black min-h-screen bg-fixed;
     background: radial-gradient(circle, #FFAA5E 0%, #C1541A 100%);

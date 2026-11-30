@@ -108,9 +108,21 @@ const PretAPorterSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-base font-heading font-black text-white uppercase tracking-widest"
+            className="text-base font-heading font-black text-white uppercase tracking-widest flex items-center gap-2"
           >
-            Vos Prêt-à-porter
+            <motion.span
+              animate={{ y: [0, -3, 0] }}
+              transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
+            >
+              👔
+            </motion.span>
+            <span>Vos Prêt-à-porter</span>
+            <motion.span
+              animate={{ scale: [1, 1.25, 1], rotate: [0, 12, 0] }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
+            >
+              ✨
+            </motion.span>
           </motion.h2>
 
           {/* Homme / Enfant Switcher */}
@@ -146,12 +158,16 @@ const PretAPorterSection: React.FC = () => {
               key={prod.id} 
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
+              whileHover={{ y: -4 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="flex-shrink-0 w-[58vw] sm:w-[48vw] md:w-[36vw] lg:w-[24vw] max-w-[230px] snap-start cursor-pointer group"
               onClick={() => handleProductClick(prod)}
             >
               <div className="relative aspect-[9/16] h-auto w-full rounded-2xl overflow-hidden mb-2 border border-white/5 shadow-md">
+                <div className="absolute top-2.5 right-2.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs bg-stone-950/70 backdrop-blur-md px-2 py-0.5 rounded-full border border-amber-300/30 pointer-events-none">
+                  ⚜️
+                </div>
                 <img 
                   src={getOptimizedImage(prod.images[0], 600)} 
                   alt={prod.name} 

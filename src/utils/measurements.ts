@@ -2,7 +2,7 @@ import { MeasureResult, Target } from '../types';
 
 /**
  * Professional Tailoring Measurement Utility for Habé
- * Based on traditional African couture standards (Boubou, Kaftan, Sénateur)
+ * Based on traditional African stylist standards (Boubou, Kaftan, Sénateur)
  */
 
 export interface MeasurementProfile {
@@ -219,7 +219,7 @@ export const TENDANCE_MODELS_HOMME: CatalogRecommendationDef[] = [
     productId: 'hm-6',
     productName: 'Kaftan Impérial Brodé',
     category: 'Tendance',
-    matchReasonTemplate: (ep) => `Broderies géométriques verticales qui allongent visuellement la carrure (${ep} cm) dans un style haute couture.`,
+    matchReasonTemplate: (ep) => `Broderies géométriques verticales qui allongent visuellement la carrure (${ep} cm) dans un pur esprit styliste.`,
     stylingTips: "Tenue d'apparat tendance pour mariages et soirées privées.",
     recommendedCut: "Coupe Structurée Tendance"
   },
@@ -269,7 +269,7 @@ export const TENDANCE_MODELS_HOMME: CatalogRecommendationDef[] = [
     category: 'Tendance',
     matchReasonTemplate: (ep, poi) => `La coupe slim la plus prisée de notre collection, calibrée sans pli pour vos ${poi} cm de tour de poitrine.`,
     stylingTips: "Silhouette affûtée garantie pour toutes vos sorties.",
-    recommendedCut: "Coupe Slim Haute Couture"
+    recommendedCut: "Coupe Slim Styliste"
   },
   {
     productId: 't-9',
@@ -660,9 +660,9 @@ export function computeProfessionalMeasurements(
       longueur_boubou,
       longueur_pantalon,
       morphologyTitle: "Morphologie Junior Habé",
-      morphologyDescription: `Stature enfant de ${h} cm. Proportions harmonisées pour conjuguer aisance et prestige de la haute-couture africaine.`,
+      morphologyDescription: `Stature enfant de ${h} cm. Proportions harmonisées pour conjuguer aisance et prestige des stylistes africains.`,
       recommendedModels,
-      comment: `Morphologie Junior analysée : carrure de ${epaule} cm avec aisance haute-couture Habé. Vos 3 sélections sur mesure : un Ensemble Royal, une Tendance, et un Classique.`
+      comment: `Morphologie Junior analysée : carrure de ${epaule} cm signée par la maison de stylistes Habé. Vos 3 sélections sur mesure : un Ensemble Royal, une Tendance, et un Classique.`
     };
   }
 }

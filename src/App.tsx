@@ -20,6 +20,7 @@ import { ArrowLeft } from 'lucide-react';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { PretAPorterModal } from './components/PretAPorterModal';
 import { SplashScreen } from './components/SplashScreen';
+import { PageTransitionOverlay } from './components/PageTransitionOverlay';
 
 function AppContent() {
   const { user, selectedProduct, isTrendingOpen, isPretAPorterOpen } = useStore();
@@ -112,6 +113,12 @@ function AppContent() {
         )}
       </AnimatePresence>
 
+      {!showSplash && (user || hasSkipped) && (
+        <PageTransitionOverlay
+          pageKey={selectedExperience === 'boutique' ? `page-${activePage}` : `exp-${selectedExperience}`}
+        />
+      )}
+
       <AnimatePresence mode="wait">
       {!user && !hasSkipped ? (
         <motion.div
@@ -192,10 +199,10 @@ function AppContent() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={isAdminMode ? 'admin' : activePage}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                initial={{ opacity: 0, y: 14, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="will-change-transform"
               >
                 {renderPage()}

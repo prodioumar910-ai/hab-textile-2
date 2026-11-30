@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Camera, 
+  ImagePlus,
   RotateCw, 
   Sparkles, 
   ArrowLeft, 
@@ -137,7 +138,7 @@ const RecommendedModelCard: React.FC<RecommendedModelCardProps> = ({
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
             <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-stone-500 line-clamp-1">
-              {m.recommendedCut || displayProduct.category || "Coupe Couture Habé"}
+              {m.recommendedCut || displayProduct.category || "Coupe Styliste Habé"}
             </span>
           </div>
           <h3 className="font-heading font-bold text-base text-stone-950 group-hover:text-brand-orange-dark transition-colors line-clamp-1 mb-1">
@@ -193,6 +194,7 @@ export const MeasurePage: React.FC<MeasurePageProps> = ({ onBackToChoice, onGoTo
   const [rotationCount, setRotationCount] = useState<number>(0);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
   const horizontalScrollRef = useRef<HTMLDivElement | null>(null);
 
   // Fast loading step animation
@@ -290,6 +292,13 @@ export const MeasurePage: React.FC<MeasurePageProps> = ({ onBackToChoice, onGoTo
     }
   };
 
+  // Trigger camera capture (only shown after an image is added in Modèle)
+  const triggerCameraCapture = () => {
+    if (cameraInputRef.current) {
+      cameraInputRef.current.click();
+    }
+  };
+
   // Fast submit to backend with 3.5s timeout for instant tripartite model recommendation
   const calculateMeasurements = async (overrideImage?: string, overrideSalt?: number) => {
     const activeImage = overrideImage || imageSrc;
@@ -380,7 +389,7 @@ export const MeasurePage: React.FC<MeasurePageProps> = ({ onBackToChoice, onGoTo
               matchScore: Number(rm.match_score || rm.matchScore || (98 - idx * 2)),
               matchReason: rm.match_reason || rm.matchReason || "",
               stylingTips: rm.styling_tips || rm.stylingTips || "",
-              recommendedCut: rm.recommended_cut || rm.recommendedCut || "Coupe Haute-Couture"
+              recommendedCut: rm.recommended_cut || rm.recommendedCut || "Coupe Styliste Habé"
             }))
           : (rawData.recommendedModels && rawData.recommendedModels.length > 0 ? rawData.recommendedModels : fallbackComp.recommendedModels || [])
       };
@@ -768,7 +777,7 @@ export const MeasurePage: React.FC<MeasurePageProps> = ({ onBackToChoice, onGoTo
                     />
                   )}
 
-                  {/* Mode B: Idle Empty State */}
+                  {/* Mode B: Idle Empty State (no camera button shown before adding an image) */}
                   {!imageSrc && (
                     <div className="p-8 text-center max-w-[280px] flex flex-col items-center">
                       <motion.div 
@@ -776,13 +785,13 @@ export const MeasurePage: React.FC<MeasurePageProps> = ({ onBackToChoice, onGoTo
                         transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
                         className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center border border-stone-200 mb-5 text-brand-orange-dark shadow-xl"
                       >
-                        <Camera className="w-8 h-8" />
+                        <ImagePlus className="w-8 h-8" />
                       </motion.div>
                       <p className="text-sm font-heading font-bold text-stone-900 uppercase tracking-wider mb-2">
-                        Mettre ma Photo
+                        Ajouter une image
                       </p>
                       <p className="text-[10px] text-stone-500 leading-relaxed font-medium">
-                        Cliquez ici pour prendre une photo ou sélectionner une image de vous.
+                        Cliquez ici pour sélectionner une photo de vous depuis votre appareil.
                       </p>
                     </div>
                   )}
@@ -812,14 +821,36 @@ export const MeasurePage: React.FC<MeasurePageProps> = ({ onBackToChoice, onGoTo
                   className="hidden"
                 />
 
+                {/* Camera capture input (only triggered after an image is added) */}
+                <input
+                  ref={cameraInputRef}
+                  type="file"
+                  accept="image/*"
+                  capture="user"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+
                 <button
                   type="button"
                   onClick={triggerFileSelector}
                   className="w-full py-3.5 bg-brand-orange-dark hover:bg-brand-orange-dark/95 text-white rounded-xl text-xs font-heading font-extrabold uppercase tracking-widest border border-brand-orange-light/20 shadow-lg shadow-brand-orange-dark/15 transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Camera className="w-4 h-4" />
-                  Prendre une photo / Choisir une image
+                  <ImagePlus className="w-4 h-4" />
+                  Ajouter une image
                 </button>
+
+                {/* Camera authorization button displayed ONLY once an image is added in Modèle */}
+                {imageSrc && (
+                  <button
+                    type="button"
+                    onClick={triggerCameraCapture}
+                    className="w-full py-3 bg-stone-950 hover:bg-stone-900 text-white rounded-xl text-xs font-heading font-extrabold uppercase tracking-widest border border-amber-400/30 shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Camera className="w-4 h-4 text-amber-400" />
+                    Autoriser la caméra
+                  </button>
+                )}
               </div>
             </div>
           </div>

@@ -1,9 +1,7 @@
 {
   "name": "Habé",
   "description": "Application web de mode haut de gamme pour Habé, proposant des collections Homme et Enfant, des accessoires et un catalogue interactif.",
-  "requestFramePermissions": [
-    "camera"
-  ],
+  "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

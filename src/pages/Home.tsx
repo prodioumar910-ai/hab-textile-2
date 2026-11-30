@@ -5,6 +5,7 @@ import TrendingSection from '../components/TrendingSection';
 import HomeCatalogue from '../components/HomeCatalogue';
 import PretAPorterSection from '../components/PretAPorterSection';
 import Footer from '../components/Footer';
+import { ScrollSectionReveal, HomeScrollProgress } from '../components/ScrollSectionReveal';
 import { motion } from 'motion/react';
 
 const Home: React.FC = () => {
@@ -13,14 +14,47 @@ const Home: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="w-full"
+      className="w-full relative"
     >
+      <HomeScrollProgress />
+
       <HeroCarousel />
-      <Marquee />
-      <TrendingSection />
-      <PretAPorterSection />
-      <HomeCatalogue />
-      <Footer />
+
+      <ScrollSectionReveal
+        dividerEmojiLeft="✨"
+        dividerLabel="Prestige & Confiance"
+        dividerEmojiRight="👑"
+      >
+        <Marquee />
+      </ScrollSectionReveal>
+
+      <ScrollSectionReveal
+        dividerEmojiLeft="🎩"
+        dividerLabel="Tendances & Allure"
+        dividerEmojiRight="✨"
+      >
+        <TrendingSection />
+      </ScrollSectionReveal>
+
+      <ScrollSectionReveal
+        dividerEmojiLeft="👔"
+        dividerLabel="Prêt-à-Porter Habé"
+        dividerEmojiRight="⚜️"
+      >
+        <PretAPorterSection />
+      </ScrollSectionReveal>
+
+      <ScrollSectionReveal
+        dividerEmojiLeft="🪡"
+        dividerLabel="Collections Signature"
+        dividerEmojiRight="💎"
+      >
+        <HomeCatalogue />
+      </ScrollSectionReveal>
+
+      <ScrollSectionReveal>
+        <Footer />
+      </ScrollSectionReveal>
     </motion.div>
   );
 };

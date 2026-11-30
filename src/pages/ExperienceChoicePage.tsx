@@ -143,7 +143,7 @@ export const ExperienceChoicePage: React.FC<ExperienceChoicePageProps> = ({
         transition={{ duration: 0.8, delay: 0.4 }}
         className="mt-8 text-[10px] text-white/80 font-body text-center tracking-wider"
       >
-        Habé Haute Couture © {new Date().getFullYear()}
+        Habé Maison de Stylistes © {new Date().getFullYear()}
       </motion.p>
     </div>
   );

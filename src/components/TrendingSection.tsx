@@ -163,12 +163,24 @@ const TrendingSection: React.FC = () => {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="font-heading font-bold text-xl uppercase tracking-wider text-brand-black/90"
+            className="font-heading font-bold text-xl uppercase tracking-wider text-brand-black/90 flex items-center gap-2"
           >
-            Tendance Habé
+            <motion.span
+              animate={{ rotate: [0, 12, -10, 0], scale: [1, 1.2, 1] }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
+            >
+              ✨
+            </motion.span>
+            <span>Tendance Habé</span>
+            <motion.span
+              animate={{ y: [0, -3, 0] }}
+              transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}
+            >
+              🎩
+            </motion.span>
           </motion.h2>
-          <span className="text-[10px] uppercase font-mono tracking-widest text-brand-black/40">
-            Clic pour zoomer
+          <span className="text-[10px] uppercase font-mono tracking-widest text-brand-black/45">
+            ⚜️ Clic pour zoomer
           </span>
         </div>
 
